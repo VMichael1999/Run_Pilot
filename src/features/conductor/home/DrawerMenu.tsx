@@ -33,6 +33,8 @@ interface Props {
     vehiculoDetalle: string;
   };
   onPerfil: () => void;
+  /** Al fondo, encima del separador de "Cerrar sesión" (boton del modo de trabajo). */
+  pie?: React.ReactNode;
 }
 
 /**
@@ -40,7 +42,7 @@ interface Props {
  * el conductor revisa antes de salir. Se renderiza como dos hermanos (fondo y
  * panel) para que sus animaciones de salida corran al cerrarse.
  */
-export function DrawerMenu({ visible, onClose, items, perfil, onPerfil }: Props) {
+export function DrawerMenu({ visible, onClose, items, perfil, onPerfil, pie }: Props) {
   const insets = useSafeAreaInsets();
   const theme = useAppTheme();
 
@@ -157,7 +159,15 @@ export function DrawerMenu({ visible, onClose, items, perfil, onPerfil }: Props)
         <ScrollView style={styles.flex} contentContainerStyle={styles.menu} showsVerticalScrollIndicator={false}>
           {principales.map(fila)}
         </ScrollView>
-        {salida && fila(salida)}
+        {pie ? (
+          <View style={styles.pie}>
+            {pie}
+            <View style={[styles.pieLine, { backgroundColor: theme.divider }]} />
+            {salida && fila(salida)}
+          </View>
+        ) : (
+          salida && fila(salida)
+        )}
       </Animated.View>
     </>
   );
@@ -212,4 +222,7 @@ const styles = StyleSheet.create({
   },
   itemLabel: { flex: 1, ...Type.menu },
   badge: { paddingHorizontal: 9, paddingVertical: 3, borderRadius: BorderRadius.full },
+  // Como el HTML: boton del modo, separador y "Cerrar sesión" con 8 entre si
+  pie: { gap: Spacing.sm },
+  pieLine: { height: 1, marginVertical: Spacing.xs + 2 },
 });

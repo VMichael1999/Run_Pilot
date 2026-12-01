@@ -4,6 +4,13 @@ export type RootStackParamList = {
   Splash: undefined;
   Auth: undefined;
   ConductorApp: undefined;
+  /** Modo repartidor: reemplaza a ConductorApp mientras dura. */
+  RepartoApp: undefined;
+};
+
+export type RepartoStackParamList = {
+  CargaReparto: undefined;
+  RepartoHome: undefined;
 };
 
 export type AuthStackParamList = {
