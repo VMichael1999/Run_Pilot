@@ -41,3 +41,7 @@
 | Catálogo de componentes (solo desarrollo) | src/features/dev/__tests__/CatalogoScreen.test.tsx | 1 test (render), en verde |
 
 > Actualizar este archivo cada vez que se agregen o completen tests.
+| Reparto: useModoTrabajoStore (modo guardado, vuelve al abrir, valor desconocido, error de lectura) | src/store/__tests__/useModoTrabajoStore.test.ts | 5 tests, en verde |
+| Reparto: reglas del cambio de modo (excluyentes, confirmar conectado, viaje o pedido en curso, textos) | src/features/reparto/modo/__tests__/reglas.test.ts | 6 tests, en verde |
+| Reparto: botón del modo en el menú (cambio directo, confirmación, sigue conectado, deshabilitado, volver a viajes) | src/features/reparto/modo/__tests__/BotonModoTrabajo.test.tsx | 6 tests, en verde |
+| Reparto: carga del modo (textos, mínimo 600 ms, espera la precarga) | src/features/reparto/carga/__tests__/CargaRepartoScreen.test.tsx | 3 tests, en verde |

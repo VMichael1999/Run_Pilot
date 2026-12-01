@@ -35,6 +35,7 @@ import { useMapStyle } from '@shared/components/map/mapStyle';
 import { Weight, Type } from '@theme/fonts';
 import { Spacing, BorderRadius, Hit, Shadow } from '@theme/spacing';
 import { Duration } from '@theme/motion';
+import { BotonModoTrabajo } from '@features/reparto/modo/BotonModoTrabajo';
 
 type Nav = NativeStackNavigationProp<ConductorStackParamList>;
 
@@ -388,6 +389,7 @@ export function ConductorHomeScreen() {
         visible={drawerVisible}
         onClose={cerrarDrawer}
         items={drawerItems}
+        pie={<BotonModoTrabajo onCambio={cerrarDrawer} />}
         perfil={{
           nombre: mockConductor.nombre,
           apellido: mockConductor.apellido,

@@ -14,6 +14,7 @@ export const Palette = {
   plateBlue: '#1C4FA0', // franja "PERU" de la placa
   splashTrack: '#26282B',
   splashText: '#8E969D',
+  modeLoading: '#0B0B0C', // fondo de la carga al pasar a reparto
   white:     '#FFFFFF',
   black:     '#000000',
   // SOS: mismo rojo de dia y de noche, con texto blanco (5.6:1)
